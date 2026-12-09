@@ -19,62 +19,139 @@
     { start: "2026-12-24", end: "2026-12-31", title: "Temporada alta" },
   ];
 
-  const galleryItems = [
+  const galleryGroups = [
     {
       category: "interiores",
-      title: "Habitación de montaña",
-      caption: "Dormitorio de madera con textiles cálidos y vista a la cordillera.",
-      image: "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=1200&q=80",
+      title: "Habitaciones dos ambientes",
+      caption: "Habitación de una cabaña de dos ambientes.",
+      files: [
+        "Habitaciones Dos Ambientes (1).JPG",
+        "Habitaciones Dos Ambientes (2).JPG",
+        "Habitaciones Dos Ambientes (3).jpg",
+        "Habitaciones Dos Ambientes (4).jpg",
+        "Habitaciones Dos Ambientes (5).jpg",
+        "Habitaciones Dos Ambientes (6).jpg",
+        "Habitaciones Dos Ambientes (7).jpg",
+        "Habitaciones Dos Ambientes (8).jpg",
+      ],
     },
     {
       category: "interiores",
-      title: "Chimenea",
-      caption: "Living con chimenea a leña para las noches frías de Malargüe.",
-      image: "https://images.unsplash.com/photo-1449844908441-8829872d2607?auto=format&fit=crop&w=1200&q=80",
+      title: "Habitaciones tres ambientes",
+      caption: "Habitación de una cabaña de tres ambientes.",
+      files: [
+        "Habitaciones Tres Ambientes (1).JPG",
+        "Habitaciones Tres Ambientes (2).JPG",
+        "Habitaciones Tres Ambientes (3).JPG",
+        "Habitaciones Tres Ambientes (4).JPG",
+        "Habitaciones Tres Ambientes (5).JPG",
+        "Habitaciones Tres Ambientes (6).JPG",
+        "Habitaciones Tres Ambientes (7).jpg",
+      ],
     },
     {
       category: "interiores",
-      title: "Cocina de madera",
-      caption: "Cocina equipada en madera, lista para desayunos y asados de invierno.",
-      image: "https://images.unsplash.com/photo-1556912173-46c336c7fd55?auto=format&fit=crop&w=1200&q=80",
+      title: "Cocinas dos ambientes",
+      caption: "Cocina de una cabaña de dos ambientes.",
+      files: [
+        "Cocina Dos Ambientes (1).jpg",
+        "Cocina Dos Ambientes (2).JPG",
+        "Cocina Dos Ambientes (3).JPG",
+        "Cocina Dos Ambientes (4).jpg",
+        "Cocina Dos Ambientes (5).jpg",
+        "Cocina Dos Ambientes (6).jpg",
+        "Cocina Dos Ambientes (7).jpg",
+        "Cocina Dos Ambientes (8).jpg",
+        "Cocina Dos Ambientes (9).jpg",
+        "Cocina Dos Ambientes (10).jpg",
+        "Cocina Dos Ambientes (11).jpg",
+      ],
+    },
+    {
+      category: "interiores",
+      title: "Cocinas tres ambientes",
+      caption: "Cocina de una cabaña de tres ambientes.",
+      files: [
+        "Cocina Tres Ambientes (1).JPG",
+        "Cocina Tres Ambientes (2).JPG",
+        "Cocina Tres Ambientes (3).JPG",
+        "Cocina Tres Ambientes (4).jpg",
+        "Cocina Tres Ambientes (5).jpg",
+        "Cocina Tres Ambientes (6).JPG",
+        "Cocina Tres Ambientes (7).jpg",
+        "Cocina Tres Ambientes (8).JPG",
+        "Cocina Tres Ambientes (9).JPG",
+        "Cocina Tres Ambientes (10).JPG",
+        "Cocina Tres Ambientes (11).JPG",
+        "Cocina Tres Ambientes (12).JPG",
+        "Cocina Tres Ambientes (13).JPG",
+        "Cocina Tres Ambientes (14).jpg",
+        "Cocina Tres Ambientes (15).jpg",
+      ],
+    },
+    {
+      category: "interiores",
+      title: "Baños dos ambientes",
+      caption: "Baño de una cabaña de dos ambientes.",
+      files: [
+        "Baño Dos Ambientes (1).jpg",
+        "Baño Dos Ambientes (2).jpg",
+        "Baño Dos Ambientes (3).jpg",
+      ],
+    },
+    {
+      category: "interiores",
+      title: "Baños tres ambientes",
+      caption: "Baño de una cabaña de tres ambientes.",
+      files: [
+        "Baños Tres Ambientes (1).JPG",
+        "Baños Tres Ambientes (2).JPG",
+        "Baños Tres Ambientes (3).jpg",
+        "Baños Tres Ambientes (4).jpg",
+        "Baños Tres Ambientes (5).jpg",
+      ],
     },
     {
       category: "exteriores",
-      title: "Cabaña frente a los Andes",
-      caption: "Fachada de cabaña con fondo de montañas nevadas.",
-      image: "https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&w=1200&q=80",
+      title: "Exteriores con nieve",
+      caption: "Exterior de las cabañas en temporada de nieve.",
+      files: [
+        "Exterior Nieve (1).jpg",
+        "Exterior Nieve (2).jpg",
+        "Exterior Nieve (3).jpg",
+      ],
     },
     {
       category: "exteriores",
-      title: "Parque y entorno",
-      caption: "Espacios verdes para descansar al aire libre con vista abierta.",
-      image: "https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1200&q=80",
-    },
-    {
-      category: "exteriores",
-      title: "Parrillas",
-      caption: "Quincho y parrilla para asados bajo el cielo de Mendoza.",
-      image: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=1200&q=80",
-    },
-    {
-      category: "piscina",
-      title: "Piscina climatizada",
-      caption: "Piscina templada con terraza y horizonte de montaña.",
-      image: "https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?auto=format&fit=crop&w=1200&q=80",
+      title: "Exteriores",
+      caption: "Vista exterior de las cabañas Hueltén.",
+      files: [
+        "Exteriores (1).JPG",
+        "Exteriores (2).JPG",
+        "Exteriores (3).jpg",
+        "Exteriores (4).jpg",
+      ],
     },
     {
       category: "piscina",
-      title: "Relax junto al agua",
-      caption: "Camastros y agua climatizada para después de un día en Las Leñas.",
-      image: "https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=1200&q=80",
-    },
-    {
-      category: "piscina",
-      title: "Atardecer en la pileta",
-      caption: "La terraza se tiñe de naranja al caer el sol sobre Malargüe.",
-      image: "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1200&q=80",
+      title: "Piscina",
+      caption: "Vista de la piscina de las cabañas Hueltén.",
+      files: [
+        "Exteriores Piscina (1).jpg",
+        "Exteriores Piscina (2).jpg",
+        "Exteriores Piscina (3).jpg",
+      ],
     },
   ];
+
+  const galleryItems = galleryGroups.flatMap(({ category, title, caption, files }) =>
+    files.map((filename) => ({
+      category,
+      title: `${title} ${filename.match(/\((\d+)\)/)[1]}`,
+      caption,
+      image: `Fotos/${filename}`,
+    }))
+  );
 
   const yearRoundAttractions = [
     {

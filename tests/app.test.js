@@ -179,9 +179,11 @@ describe("Envío de reserva (RF-07, CA-03)", () => {
 describe("Galería (RF-02, RF-03)", () => {
   beforeEach(() => setup());
 
-  it("renderiza las 9 fotos con el filtro Todas por defecto", () => {
+  it("renderiza las 59 fotos locales con el filtro Todas por defecto", () => {
     const cards = dom.window.document.querySelectorAll("#galleryGrid .gallery-card");
-    expect(cards).toHaveLength(9);
+    expect(cards).toHaveLength(59);
+    const images = [...dom.window.document.querySelectorAll("#galleryGrid img")];
+    expect(images.every((image) => new URL(image.src).pathname.startsWith("/Fotos/"))).toBe(true);
   });
 
   it("el filtro Piscina muestra 3 fotos y sincroniza aria-pressed", () => {
@@ -199,7 +201,7 @@ describe("Galería (RF-02, RF-03)", () => {
     const card = doc.querySelector("#galleryGrid .gallery-card");
     card.click();
     expect(modalShow).toHaveBeenCalledTimes(1);
-    expect(doc.getElementById("galleryModalLabel").textContent).toBe("Habitación de montaña");
+    expect(doc.getElementById("galleryModalLabel").textContent).toBe("Habitaciones dos ambientes 1");
   });
 });
 
