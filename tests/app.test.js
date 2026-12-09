@@ -184,6 +184,7 @@ describe("Galería (RF-02, RF-03)", () => {
     expect(cards).toHaveLength(59);
     const images = [...dom.window.document.querySelectorAll("#galleryGrid img")];
     expect(images.every((image) => new URL(image.src).pathname.startsWith("/Fotos/"))).toBe(true);
+    expect(dom.window.document.querySelector(".hero-bg").getAttribute("src")).toBe("Fotos/Exteriores Piscina (2).jpg");
   });
 
   it("el filtro Piscina muestra 3 fotos y sincroniza aria-pressed", () => {
@@ -196,12 +197,14 @@ describe("Galería (RF-02, RF-03)", () => {
     expect(doc.querySelector('[data-filter="all"]').classList.contains("active")).toBe(false);
   });
 
-  it("hacer clic en una card abre el lightbox con su título", () => {
+  it("no muestra nombres individuales y abre el lightbox con un título genérico", () => {
     const doc = dom.window.document;
     const card = doc.querySelector("#galleryGrid .gallery-card");
+    expect(card.querySelector("h3")).toBeNull();
+    expect(card.querySelector("img").alt).toBe("Habitación de una cabaña de dos ambientes.");
     card.click();
     expect(modalShow).toHaveBeenCalledTimes(1);
-    expect(doc.getElementById("galleryModalLabel").textContent).toBe("Habitaciones dos ambientes 1");
+    expect(doc.getElementById("galleryModalLabel").textContent).toBe("Detalle de la galería");
   });
 });
 
