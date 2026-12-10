@@ -131,6 +131,7 @@
         "Exteriores Piscina (1).jpg",
         "Exteriores Piscina (2).jpg",
         "Exteriores Piscina (3).jpg",
+        "Exteriores Piscina (4).jpg",
       ],
     },
   ];
