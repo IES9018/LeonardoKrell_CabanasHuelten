@@ -22,7 +22,6 @@
   const galleryGroups = [
     {
       category: "interiores",
-      title: "Habitaciones dos ambientes",
       caption: "Habitación de una cabaña de dos ambientes.",
       files: [
         "Habitaciones Dos Ambientes (1).JPG",
@@ -37,7 +36,6 @@
     },
     {
       category: "interiores",
-      title: "Habitaciones tres ambientes",
       caption: "Habitación de una cabaña de tres ambientes.",
       files: [
         "Habitaciones Tres Ambientes (1).JPG",
@@ -51,7 +49,6 @@
     },
     {
       category: "interiores",
-      title: "Cocinas dos ambientes",
       caption: "Cocina de una cabaña de dos ambientes.",
       files: [
         "Cocina Dos Ambientes (1).jpg",
@@ -69,7 +66,6 @@
     },
     {
       category: "interiores",
-      title: "Cocinas tres ambientes",
       caption: "Cocina de una cabaña de tres ambientes.",
       files: [
         "Cocina Tres Ambientes (1).JPG",
@@ -91,7 +87,6 @@
     },
     {
       category: "interiores",
-      title: "Baños dos ambientes",
       caption: "Baño de una cabaña de dos ambientes.",
       files: [
         "Baño Dos Ambientes (1).jpg",
@@ -101,7 +96,6 @@
     },
     {
       category: "interiores",
-      title: "Baños tres ambientes",
       caption: "Baño de una cabaña de tres ambientes.",
       files: [
         "Baños Tres Ambientes (1).JPG",
@@ -113,7 +107,6 @@
     },
     {
       category: "exteriores",
-      title: "Exteriores con nieve",
       caption: "Exterior de las cabañas en temporada de nieve.",
       files: [
         "Exterior Nieve (1).jpg",
@@ -123,7 +116,6 @@
     },
     {
       category: "exteriores",
-      title: "Exteriores",
       caption: "Vista exterior de las cabañas Hueltén.",
       files: [
         "Exteriores (1).JPG",
@@ -134,20 +126,19 @@
     },
     {
       category: "piscina",
-      title: "Piscina",
       caption: "Vista de la piscina de las cabañas Hueltén.",
       files: [
         "Exteriores Piscina (1).jpg",
         "Exteriores Piscina (2).jpg",
         "Exteriores Piscina (3).jpg",
+        "Exteriores Piscina (4).jpg",
       ],
     },
   ];
 
-  const galleryItems = galleryGroups.flatMap(({ category, title, caption, files }) =>
+  const galleryItems = galleryGroups.flatMap(({ category, caption, files }) =>
     files.map((filename) => ({
       category,
-      title: `${title} ${filename.match(/\((\d+)\)/)[1]}`,
       caption,
       image: `Fotos/${filename}`,
     }))
@@ -281,10 +272,9 @@
         (item) => `
         <div class="col-sm-6 col-lg-4">
           <article class="card gallery-card" data-index="${galleryItems.indexOf(item)}" role="button" tabindex="0">
-      <img data-src="${item.image}" alt="${item.title}" decoding="async" />
+      <img data-src="${item.image}" alt="${item.caption}" decoding="async" />
             <div class="card-body">
               <span class="badge badge-cat mb-2">${categoryLabel(item.category)}</span>
-              <h3 class="h6 mb-0">${item.title}</h3>
             </div>
           </article>
         </div>`
@@ -296,9 +286,9 @@
   function openGalleryItem(index) {
     const item = galleryItems[index];
     if (!item) return;
-    galleryModalLabel.textContent = item.title;
+    galleryModalLabel.textContent = "Detalle de la galería";
     galleryModalImage.src = item.image;
-    galleryModalImage.alt = item.title;
+    galleryModalImage.alt = item.caption;
     galleryModalCaption.textContent = item.caption;
     bootstrap.Modal.getOrCreateInstance(galleryModal).show();
   }

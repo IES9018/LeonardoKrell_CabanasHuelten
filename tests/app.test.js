@@ -179,29 +179,33 @@ describe("Envío de reserva (RF-07, CA-03)", () => {
 describe("Galería (RF-02, RF-03)", () => {
   beforeEach(() => setup());
 
-  it("renderiza las 59 fotos locales con el filtro Todas por defecto", () => {
+  it("renderiza las 60 fotos locales con el filtro Todas por defecto", () => {
     const cards = dom.window.document.querySelectorAll("#galleryGrid .gallery-card");
-    expect(cards).toHaveLength(59);
+    expect(cards).toHaveLength(60);
     const images = [...dom.window.document.querySelectorAll("#galleryGrid img")];
     expect(images.every((image) => new URL(image.src).pathname.startsWith("/Fotos/"))).toBe(true);
+    expect(dom.window.document.querySelector(".hero-bg").getAttribute("src")).toBe("Fotos/Exteriores Piscina (2).jpg");
   });
 
-  it("el filtro Piscina muestra 3 fotos y sincroniza aria-pressed", () => {
+  it("el filtro Piscina muestra las 4 fotos y sincroniza aria-pressed", () => {
     const doc = dom.window.document;
     doc.querySelector('[data-filter="piscina"]').click();
     const cards = doc.querySelectorAll("#galleryGrid .gallery-card");
-    expect(cards).toHaveLength(3);
+    expect(cards).toHaveLength(4);
+    expect(cards[3].querySelector("img").getAttribute("src")).toBe("Fotos/Exteriores Piscina (4).jpg");
     expect(doc.querySelector('[data-filter="piscina"]').getAttribute("aria-pressed")).toBe("true");
     expect(doc.querySelector('[data-filter="all"]').getAttribute("aria-pressed")).toBe("false");
     expect(doc.querySelector('[data-filter="all"]').classList.contains("active")).toBe(false);
   });
 
-  it("hacer clic en una card abre el lightbox con su título", () => {
+  it("no muestra nombres individuales y abre el lightbox con un título genérico", () => {
     const doc = dom.window.document;
     const card = doc.querySelector("#galleryGrid .gallery-card");
+    expect(card.querySelector("h3")).toBeNull();
+    expect(card.querySelector("img").alt).toBe("Habitación de una cabaña de dos ambientes.");
     card.click();
     expect(modalShow).toHaveBeenCalledTimes(1);
-    expect(doc.getElementById("galleryModalLabel").textContent).toBe("Habitaciones dos ambientes 1");
+    expect(doc.getElementById("galleryModalLabel").textContent).toBe("Detalle de la galería");
   });
 });
 
